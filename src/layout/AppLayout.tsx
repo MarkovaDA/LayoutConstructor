@@ -18,6 +18,5 @@ export function AppLayout() {
 
       <StatusBar />
     </div>
-    
   )
 }

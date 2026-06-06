@@ -31,14 +31,7 @@ export function ToolsPanel() {
 
   return (
     <section className="panel-section">
-      <Tooltip
-        as="h2"
-        className="panel-section__title"
-        position="right"
-        text="Панель инструментов — выберите режим работы с блоками на канве."
-      >
-        Tools
-      </Tooltip>
+      <h2 className="panel-section__title">Tools</h2>
       <div className="tools">
         {TOOLS.map((tool) => (
           <Tooltip key={tool.id} position="right" text={tool.tooltip}>

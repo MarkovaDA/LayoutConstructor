@@ -679,18 +679,12 @@
   position: relative;
 }
 
-.tools > .tip,
-.props__actions > .tip,
-.tabs > .tip,
-.result__subtabs > .tip {
+.tools > .tip {
   display: flex;
   flex: 1;
 }
 
-.tools > .tip > .tool-btn,
-.props__actions > .tip > .props__action-btn,
-.tabs > .tip > .tab,
-.result__subtabs > .tip > .result__subtab {
+.tools > .tip > .tool-btn {
   width: 100%;
 }
 

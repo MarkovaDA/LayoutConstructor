@@ -1,8 +1,6 @@
 import type { CSSProperties } from 'react'
 
-import { getCanvasTooltip } from '../model/blockHelpers'
 import { useEditorStore } from '../store/editorStore'
-import { Tooltip } from './Tooltip'
 
 const RESIZE_HANDLES = ['tl', 'tm', 'tr', 'ml', 'mr', 'bl', 'bm', 'br'] as const
 
@@ -32,32 +30,15 @@ export function CanvasArea() {
   return (
     <main className="canvas-area">
       <div className="canvas-toolbar">
-        <Tooltip
-          position="bottom"
-          text="Рабочая область — здесь вы рисуете и расставляете блоки макета."
-        >
-          <span className="canvas-toolbar__label">Canvas</span>
-        </Tooltip>
+        <span className="canvas-toolbar__label">Canvas</span>
         <span className="canvas-toolbar__sep">|</span>
-        <Tooltip
-          position="bottom"
-          text="Привязка к сетке: блоки автоматически выравниваются по колонкам и строкам."
-        >
-          <span>Snap to grid</span>
-        </Tooltip>
+        <span>Snap to grid</span>
         <span className="canvas-toolbar__sep">|</span>
-        <Tooltip position="bottom" text="Масштаб отображения канвы. В MVP — фиксированный 100%.">
-          <span>Zoom 100%</span>
-        </Tooltip>
+        <span>Zoom 100%</span>
       </div>
 
       <div className="canvas">
-        <Tooltip
-          as="div"
-          className="canvas__frame"
-          position="top"
-          text="Холст макета с сеткой из 12 колонок. Блоки размещаются внутри и конвертируются в CSS Grid."
-        >
+        <div className="canvas__frame">
           <div
             className="canvas__grid"
             style={{ gridTemplateColumns: `repeat(${grid.columns}, 1fr)` }}
@@ -73,9 +54,8 @@ export function CanvasArea() {
               const isSelected = block.id === selectedBlockId
 
               return (
-                <Tooltip
+                <div
                   key={block.id}
-                  as="div"
                   className={[
                     'block',
                     `block--${block.role}`,
@@ -89,8 +69,6 @@ export function CanvasArea() {
                     block.rowStart,
                     block.rowEnd,
                   )}
-                  position="top"
-                  text={getCanvasTooltip(block, isSelected)}
                   onClick={() => selectBlock(block.id)}
                 >
                   {block.name}
@@ -101,11 +79,11 @@ export function CanvasArea() {
                       ))}
                     </div>
                   )}
-                </Tooltip>
+                </div>
               )
             })}
           </div>
-        </Tooltip>
+        </div>
       </div>
     </main>
   )

@@ -14,18 +14,3 @@ export function formatSelectionLabel(block: Block): string {
 export function blockToClassName(name: string): string {
   return name.toLowerCase().replace(/\s+/g, '-')
 }
-
-export function getLayerTooltip(block: Block, isSelected: boolean): string {
-  const grid = `grid-column: ${block.colStart} / ${block.colEnd}, grid-row: ${block.rowStart} / ${block.rowEnd}`
-  const selectedNote = isSelected ? ' Сейчас выбран.' : ''
-  
-  return `Блок ${block.name} — ${grid}.${selectedNote}`
-}
-
-export function getCanvasTooltip(block: Block, isSelected: boolean): string {
-  const base = `Блок ${block.name}. grid-column: ${block.colStart} / ${block.colEnd}, grid-row: ${block.rowStart} / ${block.rowEnd}.`
-  
-  return isSelected
-    ? `${base} Выбран — перетаскивайте или меняйте размер за маркеры.`
-    : base
-}
