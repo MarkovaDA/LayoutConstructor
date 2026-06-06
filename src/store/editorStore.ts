@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-
 import { generateCss, generateHtml } from '../gridEngine/generateCss'
 import { INITIAL_EDITOR_STATE } from '../model/initialState'
 import type { Block, EditorState, Tool } from '../model/types'
