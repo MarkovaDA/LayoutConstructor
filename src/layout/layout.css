@@ -185,6 +185,7 @@
   border-radius: 6px;
   font-size: 12px;
   color: #475569;
+  cursor: pointer;
 }
 
 .layer-item--selected {
@@ -198,22 +199,6 @@
   height: 12px;
   border-radius: 3px;
   flex-shrink: 0;
-}
-
-.layer-item__swatch--header {
-  background: #93c5fd;
-}
-
-.layer-item__swatch--sidebar {
-  background: #86efac;
-}
-
-.layer-item__swatch--content {
-  background: #fde68a;
-}
-
-.layer-item__swatch--footer {
-  background: #c4b5fd;
 }
 
 .layer-item__name {
@@ -317,34 +302,32 @@
   color: rgba(0, 0, 0, 0.45);
   border: 1.5px solid transparent;
   position: relative;
+  cursor: pointer;
 }
 
 .block--header {
-  grid-column: 1 / 13;
-  grid-row: 1 / 2;
   background: rgba(147, 197, 253, 0.55);
   border-color: #93c5fd;
 }
 
 .block--sidebar {
-  grid-column: 1 / 4;
-  grid-row: 2 / 8;
   background: rgba(134, 239, 172, 0.55);
   border-color: #86efac;
 }
 
 .block--content {
-  grid-column: 4 / 13;
-  grid-row: 2 / 7;
   background: rgba(253, 230, 138, 0.55);
   border-color: #fde68a;
 }
 
 .block--footer {
-  grid-column: 4 / 13;
-  grid-row: 7 / 8;
   background: rgba(196, 181, 253, 0.55);
   border-color: #c4b5fd;
+}
+
+.block--custom {
+  background: rgba(226, 232, 240, 0.55);
+  border-color: #cbd5e1;
 }
 
 .block--selected {
@@ -464,6 +447,12 @@
   border-bottom: 1px solid #e2e8f0;
 }
 
+.props__empty {
+  padding: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
 .props__block-name {
   display: flex;
   align-items: center;
@@ -478,7 +467,31 @@
   width: 14px;
   height: 14px;
   border-radius: 4px;
+}
+
+.props__block-swatch--header,
+.layer-item__swatch--header {
   background: #93c5fd;
+}
+
+.props__block-swatch--sidebar,
+.layer-item__swatch--sidebar {
+  background: #86efac;
+}
+
+.props__block-swatch--content,
+.layer-item__swatch--content {
+  background: #fde68a;
+}
+
+.props__block-swatch--footer,
+.layer-item__swatch--footer {
+  background: #c4b5fd;
+}
+
+.props__block-swatch--custom,
+.layer-item__swatch--custom {
+  background: #cbd5e1;
 }
 
 .field-group {
@@ -698,4 +711,36 @@
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.28),
     0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.tip-bubble__arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #0f172a;
+  transform: rotate(45deg);
+}
+
+.tip-bubble--top .tip-bubble__arrow {
+  bottom: -4px;
+  left: 50%;
+  margin-left: -4px;
+}
+
+.tip-bubble--bottom .tip-bubble__arrow {
+  top: -4px;
+  left: 50%;
+  margin-left: -4px;
+}
+
+.tip-bubble--right .tip-bubble__arrow {
+  left: -4px;
+  top: 50%;
+  margin-top: -4px;
+}
+
+.tip-bubble--left .tip-bubble__arrow {
+  right: -4px;
+  top: 50%;
+  margin-top: -4px;
 }

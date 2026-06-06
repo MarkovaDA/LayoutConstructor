@@ -5,6 +5,7 @@ import {
   useState,
   type CSSProperties,
   type ElementType,
+  type MouseEventHandler,
   type ReactNode,
 } from 'react'
 import { createPortal } from 'react-dom'
@@ -17,9 +18,11 @@ type TooltipProps = {
   children: ReactNode
   className?: string
   as?: ElementType
+  style?: CSSProperties
+  onClick?: MouseEventHandler<HTMLElement>
 }
 
-const OFFSET = 8
+const OFFSET = 10
 
 function getBubblePosition(
   triggerRect: DOMRect,
@@ -57,6 +60,8 @@ export function Tooltip({
   children,
   className = '',
   as: Tag = 'span',
+  style,
+  onClick,
 }: TooltipProps) {
   const triggerRef = useRef<HTMLElement>(null)
   const bubbleRef = useRef<HTMLDivElement>(null)
@@ -86,10 +91,12 @@ export function Tooltip({
       <Tag
         ref={triggerRef as never}
         className={['tip', className].filter(Boolean).join(' ')}
+        style={style}
         onMouseEnter={show}
         onMouseLeave={hide}
         onFocus={show}
         onBlur={hide}
+        onClick={onClick}
       >
         {children}
       </Tag>
@@ -98,10 +105,11 @@ export function Tooltip({
         createPortal(
           <div
             ref={bubbleRef}
-            className="tip-bubble"
+            className={`tip-bubble tip-bubble--${position}`}
             role="tooltip"
             style={bubbleStyle}
           >
+            <span className="tip-bubble__arrow" aria-hidden="true" />
             {text}
           </div>,
           document.body,

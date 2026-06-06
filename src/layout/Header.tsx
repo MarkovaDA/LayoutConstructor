@@ -1,6 +1,9 @@
+import { useEditorStore } from '../store/editorStore'
 import { Tooltip } from './Tooltip'
 
 export function Header() {
+  const grid = useEditorStore((state) => state.grid)
+
   return (
     <header className="header">
       <Tooltip
@@ -38,11 +41,13 @@ export function Header() {
         text="Параметры сетки: 12 колонок, отступ между ячейками 16px, размер рабочей области 960×720 px."
       >
         <div className="header__grid-info">
-          <span>12 columns</span>
+          <span>{grid.columns} columns</span>
           <span>·</span>
-          <span>gap 16px</span>
+          <span>gap {grid.gap}px</span>
           <span>·</span>
-          <span>960 × 720</span>
+          <span>
+            {grid.width} × {grid.height}
+          </span>
         </div>
       </Tooltip>
 

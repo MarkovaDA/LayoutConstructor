@@ -1,7 +1,12 @@
-import { LAYERS } from './constants'
+import { formatGridHint, getLayerTooltip } from '../model/blockHelpers'
+import { useEditorStore } from '../store/editorStore'
 import { Tooltip } from './Tooltip'
 
 export function LayersPanel() {
+  const blocks = useEditorStore((state) => state.blocks)
+  const selectedBlockId = useEditorStore((state) => state.selectedBlockId)
+  const selectBlock = useEditorStore((state) => state.selectBlock)
+
   return (
     <section className="panel-section layers">
       <Tooltip
@@ -13,21 +18,26 @@ export function LayersPanel() {
         Layers
       </Tooltip>
       <div className="layers__list">
-        {LAYERS.map((layer) => (
-          <Tooltip
-            key={layer.id}
-            as="div"
-            className={['layer-item', layer.selected ? 'layer-item--selected' : '']
-              .filter(Boolean)
-              .join(' ')}
-            position="right"
-            text={layer.tooltip}
-          >
-            <span className={`layer-item__swatch ${layer.swatchClass}`} />
-            <span className="layer-item__name">{layer.name}</span>
-            <span className="layer-item__grid-hint">{layer.gridHint}</span>
-          </Tooltip>
-        ))}
+        {[...blocks].reverse().map((block) => {
+          const isSelected = block.id === selectedBlockId
+
+          return (
+            <Tooltip
+              key={block.id}
+              as="div"
+              className={['layer-item', isSelected ? 'layer-item--selected' : '']
+                .filter(Boolean)
+                .join(' ')}
+              position="right"
+              text={getLayerTooltip(block, isSelected)}
+              onClick={() => selectBlock(block.id)}
+            >
+              <span className={`layer-item__swatch layer-item__swatch--${block.role}`} />
+              <span className="layer-item__name">{block.name}</span>
+              <span className="layer-item__grid-hint">{formatGridHint(block)}</span>
+            </Tooltip>
+          )
+        })}
       </div>
     </section>
   )

@@ -1,7 +1,9 @@
-import { SAMPLE_CSS } from './constants'
+import { selectGeneratedCss, useEditorStore } from '../store/editorStore'
 import { Tooltip } from './Tooltip'
 
 export function ResultPanel() {
+  const generatedCss = useEditorStore(selectGeneratedCss)
+
   return (
     <div className="result">
       <div className="result__subtabs">
@@ -13,7 +15,6 @@ export function ResultPanel() {
             Preview
           </button>
         </Tooltip>
-        
         <Tooltip
           position="left"
           text="Сгенерированные CSS-стили: grid-template, позиции блоков, отступы."
@@ -52,7 +53,7 @@ export function ResultPanel() {
           position="left"
           text="Только для чтения. Обновляется автоматически при каждом изменении блоков."
         >
-          <code>{SAMPLE_CSS}</code>
+          <code>{generatedCss}</code>
         </Tooltip>
       </div>
     </div>
